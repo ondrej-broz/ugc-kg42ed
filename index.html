@@ -375,12 +375,12 @@ html.pg-dark #klienti .strips{opacity:0}
 :root{--pad:clamp(16px,3.2vw,56px)}
 .top{opacity:1}
 .top{justify-content:center} .top .who{align-items:center;text-align:center}
-#o-mne{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-bottom:clamp(48px,8vh,96px)}
+#o-mne{padding-bottom:clamp(28px,4vh,48px)}
 #o-mne .om-cta[href="#videa-h"]:hover svg,#o-mne .om-cta[href="#videa-h"]:focus-visible svg{transform:translateY(.2em)}
 #videa-h{scroll-margin-top:clamp(24px,5vh,48px)}
 #videa h2,.rl .vw b,.rl .vw span{transition:color var(--turn) ease}
 html.pg-dark #videa h2,html.pg-dark .rl .vw b{color:#F4EFEA} html.pg-dark .rl .vw span{color:#A39B95}
-#videa{position:relative;padding:var(--sec) var(--pad);color:#1E1B1C}
+#videa{position:relative;padding:clamp(40px,7vh,80px) var(--pad) var(--sec);color:#1E1B1C}
 .ft{padding-top:clamp(40px,6vw,96px)} .ft .word{margin-top:0}
 #videa h2{margin:0 0 clamp(28px,5vh,56px);text-align:center;font-weight:900;font-stretch:125%;font-size:clamp(34px,4.6vw,76px);line-height:1;letter-spacing:.05em;text-transform:uppercase}
 .rl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
@@ -486,7 +486,7 @@ html.pg-dark #videa h2,html.pg-dark .rl .vw b{color:#F4EFEA} html.pg-dark .rl .v
   let isDark = false, mixT = 0;
   function shade(){
     const vh = innerHeight, top = sec.getBoundingClientRect().top, next = klH ? klH.getBoundingClientRect().top : 1e7;
-    const d = top < vh * (isDark ? .64 : .56) && next > vh * (isDark ? .8 : .88);
+    const d = top < vh * (isDark ? .64 : .56) && next > vh * (isDark ? .5 : .58);
     if (d === isDark) return;
     isDark = d;
     if (TURN) { h.classList.add('mix'); clearTimeout(mixT); mixT = setTimeout(() => h.classList.remove('mix'), TURN + 100); }
