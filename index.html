@@ -467,7 +467,7 @@ html.pg-dark #videa h2,html.pg-dark .rl .vw b{color:#F4EFEA} html.pg-dark .rl .v
     const max = +h.dataset.max, k = +h.dataset.k, avail = stage.clientWidth * k;
     h.style.fontSize = '100px';
     const w = Math.max(...[...h.querySelectorAll('.l')].map(l => l.getBoundingClientRect().width));
-    h.style.fontSize = Math.min(max, 100 * avail / w) + 'px';
+    h.style.fontSize = Math.min(max, 100 * avail / w) * (innerWidth >= 700 ? 0.83 : 1) + 'px';
     const g = gap.getBoundingClientRect(), hr = h.getBoundingClientRect();
     person.style.left = (g.left + g.width / 2 - hr.left - person.offsetWidth * +person.dataset.hx) + 'px';
   }
